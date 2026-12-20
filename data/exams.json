@@ -1,0 +1,71 @@
+
+{
+  "TNPSC Group 4": {
+    "name": "TNPSC Group 4",
+    "description": "Tamil Nadu Public Service Commission Group IV examination.",
+    "eligibility": "Check the latest official notification.",
+    "age_limit": "Varies by post and category.",
+    "qualification": "Educational qualification varies by post.",
+    "selection_process": "Written examination and certificate verification.",
+    "syllabus": "Tamil, General Studies and Aptitude.",
+    "exam_pattern": "Objective type examination. Verify current notification.",
+    "official_website": "https://www.tnpsc.gov.in/",
+    "materials": [
+      {
+        "title": "TNPSC Notifications",
+        "url": "https://www.tnpsc.gov.in/English/Notification.aspx"
+      }
+    ]
+  },
+  "SBI Clerk": {
+    "name": "SBI Clerk",
+    "description": "State Bank of India Junior Associate examination.",
+    "eligibility": "Check the official recruitment notification.",
+    "age_limit": "Notification-specific.",
+    "qualification": "Graduation, subject to notification conditions.",
+    "selection_process": "Preliminary and Main examinations.",
+    "syllabus": "English, Numerical Ability, Reasoning and General Awareness.",
+    "exam_pattern": "Objective type examinations.",
+    "official_website": "https://sbi.co.in/web/careers",
+    "materials": [
+      {
+        "title": "SBI Careers",
+        "url": "https://sbi.co.in/web/careers"
+      }
+    ]
+  },
+  "SSC CGL": {
+    "name": "SSC CGL",
+    "description": "Combined Graduate Level examination.",
+    "eligibility": "Check the official notification.",
+    "age_limit": "Varies by post and category.",
+    "qualification": "Bachelor's degree, subject to post conditions.",
+    "selection_process": "Computer-based examination tiers.",
+    "syllabus": "Reasoning, General Awareness, Quantitative Aptitude and English.",
+    "exam_pattern": "Computer-based examination.",
+    "official_website": "https://ssc.gov.in/",
+    "materials": [
+      {
+        "title": "SSC Website",
+        "url": "https://ssc.gov.in/"
+      }
+    ]
+  },
+  "UPSC Civil Services": {
+    "name": "UPSC Civil Services",
+    "description": "Civil Services Examination conducted by UPSC.",
+    "eligibility": "Check the latest official notification.",
+    "age_limit": "Depends on category and notification.",
+    "qualification": "Recognized bachelor's degree.",
+    "selection_process": "Preliminary, Mains and Personality Test.",
+    "syllabus": "General Studies, CSAT, Essay and Optional Subject.",
+    "exam_pattern": "Preliminary objective, descriptive Mains and Interview.",
+    "official_website": "https://upsc.gov.in/",
+    "materials": [
+      {
+        "title": "UPSC Website",
+        "url": "https://upsc.gov.in/"
+      }
+    ]
+  }
+}
