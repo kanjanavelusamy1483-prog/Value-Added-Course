@@ -1,0 +1,33 @@
+marks = {"Arun": 85, "Bala": 90, "Charan": 75, "Divya": 95}
+
+print("Student Names:")
+for name in marks.keys():
+    print(name)
+
+print("\nStudent Marks:")
+for mark in marks.values():
+    print(mark)
+
+print("\nTotal Students:", len(marks))
+
+highest = max(marks, key=marks.get)
+print("Highest Mark:", highest, "-", marks[highest])
+
+avg = sum(marks.values()) / len(marks)
+print("Average Mark:", avg)
+
+Student Names:
+Arun
+Bala
+Charan
+Divya
+
+Student Marks:
+85
+90
+75
+95
+
+Total Students: 4
+Highest Mark: Divya - 95
+Average Mark: 86.25
