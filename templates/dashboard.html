@@ -1,0 +1,235 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h1>My Study Dashboard</h1>
+    <p>Track your preparation and achieve your exam goal.</p>
+
+    <!-- AI STUDY ASSISTANT -->
+    <section class="card ai-assistant">
+
+        <h2>🤖 AI Study Assistant</h2>
+
+        <p>Ask your doubts about government exams, syllabus and preparation.</p>
+
+        <form method="POST" action="{{ url_for('ask') }}">
+
+            <input
+                type="text"
+                name="question"
+                placeholder="Ask about TNPSC, SSC, Banking, Railway exams..."
+                value="{{ question or '' }}"
+                required
+            >
+
+            <button type="submit">Ask AI</button>
+
+        </form>
+
+        {% if answer %}
+
+            <h3>AI Answer</h3>
+
+            <p class="answer">{{ answer.text }}</p>
+
+            {% if answer.sources %}
+
+                <h4>Sources</h4>
+
+                {% for source in answer.sources %}
+
+                    <p>
+                        <a href="{{ source.url }}"
+                           target="_blank"
+                           rel="noopener">
+                            {{ source.title }} ↗
+                        </a>
+                    </p>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- SELECTED EXAM -->
+    {% if exam %}
+
+    <section class="card">
+
+        <h2>🎯 Your Selected Exam</h2>
+
+        <h3>{{ exam }}</h3>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- EXPLORE EXAMS -->
+    <section class="card">
+
+        <h2>Explore Government Exams</h2>
+
+        <div class="exam-grid">
+
+            {% for key, exam_item in exams.items() %}
+
+                <div class="exam-card">
+
+                    <h3>{{ exam_item.name }}</h3>
+
+                    <p>{{ exam_item.description }}</p>
+
+                    <a href="{{ url_for('exam_details', exam_key=key) }}">
+                        View Exam Details →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- STUDY PROGRESS -->
+    <section class="card">
+
+        <h2>📊 Study Progress</h2>
+
+        <h1>{{ progress }}%</h1>
+
+        <div class="progress">
+
+            <div style="width: {{ progress }}%;"></div>
+
+        </div>
+
+        <p>{{ completed }} / {{ total }} Tasks Completed</p>
+
+        <p>Pending Tasks: {{ total - completed }}</p>
+
+    </section>
+
+
+    <!-- DAILY STUDY TASKS -->
+    <section class="card">
+
+        <h2>📚 Daily Study Tasks</h2>
+
+        {% if tasks %}
+
+            {% set current_day = namespace(value=0) %}
+
+            {% for task in tasks %}
+
+                {% if current_day.value != task.day %}
+
+                    {% if current_day.value != 0 %}
+                        </div>
+                    {% endif %}
+
+                    {% set current_day.value = task.day %}
+
+                    <div class="day-section">
+
+                        <h3>Day {{ task.day }}</h3>
+
+                {% endif %}
+
+                <div class="task-card">
+
+                    <small>
+                        {{ task.start_time }} - {{ task.end_time }}
+                    </small>
+
+                    <h3>{{ task.subject }}</h3>
+
+                    <p>{{ task.topic }}</p>
+
+                    <a href="{{ url_for('lesson', topic=task.topic) }}">
+                        Start Learning →
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('complete', task_id=task.id) }}">
+
+                        <button type="submit">
+
+                            {% if task.completed %}
+                                Undo Completion
+                            {% else %}
+                                Mark as Complete
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>No study tasks available.</p>
+
+            <a href="{{ url_for('home') }}">
+                Create My Study Plan →
+            </a>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- OFFICIAL MATERIALS -->
+    <section class="card">
+
+        <h2>📖 Official Study Materials</h2>
+
+        <ul>
+
+            <li>
+                <a href="https://www.tnpsc.gov.in/" target="_blank" rel="noopener">
+                    TNPSC Official Website
+                </a>
+            </li>
+
+            <li>
+                <a href="https://ssc.gov.in/" target="_blank" rel="noopener">
+                    SSC Official Website
+                </a>
+            </li>
+
+            <li>
+                <a href="https://upsc.gov.in/" target="_blank" rel="noopener">
+                    UPSC Official Website
+                </a>
+            </li>
+
+            <li>
+                <a href="https://sbi.co.in/web/careers" target="_blank" rel="noopener">
+                    SBI Careers
+                </a>
+            </li>
+
+        </ul>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+

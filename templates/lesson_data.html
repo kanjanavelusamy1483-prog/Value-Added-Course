@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block title %}Study Lesson - ExamMate{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <h1>📚 {{ topic }}</h1>
+    <p>Your Personal Exam Tutor</p>
+
+    <hr>
+
+    <h2>1. Topic Introduction</h2>
+    <p>{{ lesson.intro }}</p>
+
+    <h2>2. Concept and Definition</h2>
+    <p>{{ lesson.definition }}</p>
+
+    <h2>3. Important Points</h2>
+    {% if lesson.points %}
+        <ul>
+        {% for point in lesson.points %}
+            <li>{{ point }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Lesson notes are being prepared for this topic.</p>
+    {% endif %}
+
+    <h2>4. Examples</h2>
+    {% for example in lesson.examples %}
+        <p>{{ example }}</p>
+    {% endfor %}
+
+    <h2>5. Important Questions and Answers</h2>
+    {% for item in lesson.questions %}
+        <div class="card">
+            <h3>{{ loop.index }}. {{ item.question }}</h3>
+            <p><strong>Answer:</strong> {{ item.answer }}</p>
+            <p><strong>Explanation:</strong> {{ item.explanation }}</p>
+        </div>
+    {% else %}
+        <p>Questions are not yet available for this topic.</p>
+    {% endfor %}
+
+    <h2>6. Practice MCQs</h2>
+    {% for item in lesson.practice %}
+        <div class="card">
+            <h3>{{ item.question }}</h3>
+            {% for option in item.options %}
+                <p>{{ loop.index }}. {{ option }}</p>
+            {% endfor %}
+            <details>
+                <summary>Show Answer</summary>
+                <p>{{ item.answer }}</p>
+            </details>
+        </div>
+    {% else %}
+        <p>Practice questions are being prepared.</p>
+    {% endfor %}
+
+    <h2>7. Study Materials</h2>
+    {% for resource in lesson.resources %}
+        <p>
+            <a href="{{ resource.url }}" target="_blank">
+                {{ resource.title }}
+            </a>
+        </p>
+    {% else %}
+        <p>Verified study material links will be added here.</p>
+    {% endfor %}
+
+    <hr>
+
+    <a href="{{ url_for('planner_page') }}">← Back to Study Planner</a>
+
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+{% block title %}Exam Details{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <h1>{{ exam.name }}</h1>
+    <p>{{ exam.description }}</p>
+
+    <h2>Eligibility</h2>
+    <p>{{ exam.eligibility }}</p>
+
+    <h2>Age Limit</h2>
+    <p>{{ exam.age_limit }}</p>
+
+    <h2>Educational Qualification</h2>
+    <p>{{ exam.qualification }}</p>
+
+    <h2>Selection Process</h2>
+    <p>{{ exam.selection_process }}</p>
+
+    <h2>Syllabus</h2>
+    <p>{{ exam.syllabus }}</p>
+
+    <h2>Exam Pattern</h2>
+    <p>{{ exam.exam_pattern }}</p>
+
+    <h2>Official Website</h2>
+    <a href="{{ exam.official_website }}" target="_blank" rel="noopener">
+        Visit Official Website →
+    </a>
+
+    <h2>Study Materials</h2>
+
+    {% for material in exam.materials %}
+        <p>
+            <a href="{{ material.url }}" target="_blank" rel="noopener">
+                {{ material.title }}
+            </a>
+        </p>
+    {% endfor %}
+
+    <p class="notice">
+        Always verify current dates, vacancies and eligibility using the latest official notification.
+    </p>
+
+    <a href="{{ url_for('dashboard') }}">Go to Dashboard →</a>
+
+</section>
+
+{% endblock %}
+
